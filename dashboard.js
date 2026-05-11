@@ -80,14 +80,14 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 
     async function init() {
-        console.log('[InstaHelper] Initializing Dashboard...');
+        console.log('[InstaHelper] Đang khởi tạo Bảng điều khiển...');
         try {
             const storage = await chrome.storage.local.get(['lastResults', 'lastUserId']);
-            console.log('[InstaHelper] Raw storage data:', storage);
+            console.log('[InstaHelper] Dữ liệu storage thô:', storage);
             
             if (storage && storage.lastResults) {
                 const data = storage.lastResults;
-                console.log('[InstaHelper] Found lastResults:', data);
+                console.log('[InstaHelper] Đã tìm thấy lastResults:', data);
                 
                 const mutuals = (data.users || []).map(u => ({ ...u, status: 'mutual' }));
                 const nonMutuals = (data.nonMutuals || []).map(u => ({ ...u, status: 'non-mutual' }));
@@ -95,7 +95,7 @@ document.addEventListener('DOMContentLoaded', () => {
                 const unfollowers = (data.unfollowers || []).map(u => ({ ...u, status: 'unfollowed' }));
 
                 USERS = [...mutuals, ...nonMutuals, ...fans, ...unfollowers];
-                console.log('[InstaHelper] Total USERS mapped:', USERS.length);
+                console.log('[InstaHelper] Tổng số người dùng đã ánh xạ:', USERS.length);
                 
                 if (data.userInfo) {
                     document.getElementById('selfName').textContent = data.userInfo.full_name || data.userInfo.username;
@@ -107,15 +107,15 @@ document.addEventListener('DOMContentLoaded', () => {
                     }
                 } else if (data.userId || storage.lastUserId) {
                     const id = data.userId || storage.lastUserId;
-                    document.getElementById('selfName').textContent = 'User ID: ' + id;
+                    document.getElementById('selfName').textContent = 'ID Người dùng: ' + id;
                     document.getElementById('selfHandle').textContent = '@' + id;
                 }
             } else {
-                console.warn('[InstaHelper] No lastResults found in storage. Please run a scan from the extension popup first.');
+                console.warn('[InstaHelper] Không tìm thấy lastResults trong bộ nhớ. Vui lòng chạy phân tích từ popup của extension trước.');
                 USERS = [];
             }
         } catch (err) {
-            console.error('[InstaHelper] Error loading data from storage:', err);
+            console.error('[InstaHelper] Lỗi khi tải dữ liệu từ bộ nhớ:', err);
         }
         
         updateBadges();

@@ -4,7 +4,7 @@ let currentTask = {
     type: null, // 'fetch' or 'unfollow'
     progress: 0,
     total: 0,
-    status: 'Ready',
+    status: 'Sẵn sàng',
     results: null,
     error: null
 };
@@ -111,7 +111,7 @@ async function fetchUserInfo(userId) {
             return data.user || null;
         }
     } catch (e) {
-        console.error('Failed to fetch user info:', e);
+        console.error('Lỗi khi lấy thông tin người dùng:', e);
     }
     return null;
 }
@@ -127,7 +127,7 @@ async function executeFetch(userId, count, fetchAll = false, type = 'following')
     const csrfCookie = cookies.find(c => c.name === 'csrftoken');
     
     if (!csrfCookie) {
-        throw new Error('CSRF Token not found. Please log in to Instagram.');
+        throw new Error('Không tìm thấy Token CSRF. Vui lòng đăng nhập Instagram.');
     }
 
     const headers = {
@@ -157,18 +157,18 @@ async function executeFetch(userId, count, fetchAll = false, type = 'following')
 
         if (!response.ok) {
             const errorText = await response.text();
-            throw new Error(`Instagram API Error: ${response.status}. Please check if you are still logged in.`);
+            throw new Error(`Lỗi API Instagram: ${response.status}. Vui lòng kiểm tra xem bạn còn đăng nhập không.`);
         }
 
         if (!contentType || !contentType.includes('application/json')) {
-            throw new Error('Instagram returned an HTML page instead of data. This usually means you need to solve a Captcha or re-login on the Instagram website.');
+            throw new Error('Instagram trả về trang HTML thay vì dữ liệu. Điều này thường do bạn cần giải mã Captcha hoặc đăng nhập lại trên trang web Instagram.');
         }
 
         const data = await response.json();
         
         // Handle "checkpoint_required" or "login_required" inside JSON
         if (data.status === 'fail') {
-            throw new Error(`Instagram API Error: ${data.message || 'Unknown error'}`);
+            throw new Error(`Lỗi API Instagram: ${data.message || 'Lỗi không xác định'}`);
         }
 
         const users = (data.users || []).map(u => {
@@ -213,7 +213,7 @@ async function executeFetch(userId, count, fetchAll = false, type = 'following')
 // Load stored data on startup
 chrome.storage.local.get(['lastResults', 'lastUserId'], (data) => {
     if (chrome.runtime.lastError) {
-        console.error('Error loading storage:', chrome.runtime.lastError);
+        console.error('Lỗi khi tải bộ nhớ:', chrome.runtime.lastError);
         return;
     }
     if (data && data.lastResults) {

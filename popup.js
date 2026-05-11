@@ -175,7 +175,7 @@ document.addEventListener('DOMContentLoaded', async () => {
                 }
             }
             
-            if (status.status === 'Ready' || status.status.includes('hoàn tất') || status.status.includes('Đã xong')) {
+            if (status.status === 'Sẵn sàng' || status.status.includes('hoàn tất') || status.status.includes('Đã xong')) {
                  setLoading(false);
             }
         }
@@ -240,7 +240,7 @@ document.addEventListener('DOMContentLoaded', async () => {
         const userId = userIdInput.value;
         const count = countInput.value;
         if (!userId) {
-            updateStatus('Missing ID', true);
+            updateStatus('Thiếu ID', true);
             return;
         }
 
