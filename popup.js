@@ -323,4 +323,17 @@ document.addEventListener('DOMContentLoaded', async () => {
             statusBadge.classList.remove('error');
         }
     }
+
+    // Donate Toggle Logic
+    const toggleDonate = document.getElementById('toggleDonate');
+    if (toggleDonate) {
+        chrome.storage.local.get(['showDonate'], (result) => {
+            if (result.showDonate !== undefined) {
+                toggleDonate.checked = result.showDonate;
+            }
+        });
+        toggleDonate.addEventListener('change', (e) => {
+            chrome.storage.local.set({ showDonate: e.target.checked });
+        });
+    }
 });
